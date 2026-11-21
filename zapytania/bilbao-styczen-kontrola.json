@@ -1,0 +1,19 @@
+{
+  "_opis": "Kontrola: czy w wynikach są loty Warszawa–Bilbao w styczniu 2027 (Wizz Air 16–19.01)",
+  "pages_url": "https://ganskitomasz-droid.github.io/tanie-loty/",
+  "groups": ["WAW"],
+  "out_from": ["WAW", "WMI"],
+  "out_dates": ["2026-12-01", "2027-02-28"],
+  "out_latest": "23:59",
+  "ret_to_any": ["WAW", "WMI"],
+  "ret_to_extra": {},
+  "ret_latest_date": "2027-03-10",
+  "ret_earliest": "00:00",
+  "nights": [1, 7],
+  "openjaw_km": 0,
+  "countries": ["ES"],
+  "only_airports": ["BIO"],
+  "exclude_airports": [],
+  "per_dest": 25,
+  "limit": 25
+}

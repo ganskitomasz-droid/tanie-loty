@@ -31,6 +31,8 @@ def run(q: dict) -> list[str]:
             fares += fr.month_fares(d, o, m, start, end_ret)
         fares += wz.timetable(o, d, start, end_ret)
     home = set(q.get("home", ["WAW", "WMI"]))
+    if q.get("via"):
+        return _via(fares, q, home, end, http)
     outs = [f for f in fares if f.origin in home and f.date <= end.isoformat()]
     rets = [f for f in fares if f.dest in home]
     n0, n1 = q.get("nights", [2, 4])
@@ -91,3 +93,76 @@ def _by_carrier(fares, home, combos, fmt) -> list[str]:
             meds = statistics.median([x[0] for x in same])
             out.append(f"{c}: mediana kombinacji {round(meds)} zł z {len(same)}")
     return out
+
+
+def _dtm(date, time, add_h=0.0):
+    t = time or "12:00"
+    return dt.datetime.fromisoformat(f"{date}T{t}") + dt.timedelta(hours=add_h)
+
+
+def _arr(f, est_h):
+    if f.arr_time:
+        return _dtm(f.arr_date or f.date, f.arr_time)
+    return _dtm(f.date, f.time, est_h)
+
+
+def _via(fares, q, home, end, http) -> list[str]:
+    """Połączenia z przesiadką (osobne bilety): dom→hub→cel i cel→hub→dom, min. przesiadka, max 24 h."""
+    hubs, dests = set(q["via"]), set(q["dests"])
+    min_h, max_h, est = q.get("min_connect_h", 2.5), q.get("max_connect_h", 24), q.get("est_flight_h", 4)
+    n0, n1 = q.get("nights", [5, 9])
+    ret_latest = q.get("ret_latest")
+    days = ["pn", "wt", "śr", "cz", "pt", "sb", "nd"]
+    fmt = lambda f: (f"{f.carrier} {f.origin}→{f.dest} {days[dt.date.fromisoformat(f.date).weekday()]} {f.date} "
+                     f"{f.time or '?'}→{f.arr_time or '?'} {round(f.price)} zł")
+
+    def chains(src_ok, mid_ok, dst_ok, first_before=None):
+        a_list = [f for f in fares if src_ok(f.origin) and mid_ok(f.dest)]
+        b_list = [f for f in fares if mid_ok(f.origin) and dst_ok(f.dest)]
+        out = []
+        for a in a_list:
+            arr = _arr(a, est)
+            for b in b_list:
+                if b.origin != a.dest:
+                    continue
+                gap = (_dtm(b.date, b.time) - arr).total_seconds() / 3600
+                if min_h <= gap <= max_h:
+                    out.append((a.price + b.price, a, b))
+        return out
+
+    direct_out = [(f.price, f, None) for f in fares if f.origin in home and f.dest in dests]
+    direct_ret = [(f.price, f, None) for f in fares if f.origin in dests and f.dest in home]
+    outs = direct_out + chains(lambda x: x in home, lambda x: x in hubs, lambda x: x in dests)
+    rets = direct_ret + chains(lambda x: x in dests, lambda x: x in hubs, lambda x: x in home)
+    outs = [o for o in outs if o[1].date <= end.isoformat()]
+    best = {}
+    for po, a1, a2 in outs:
+        last_out = a2 or a1
+        dest = last_out.dest
+        arr_dest = (_arr(last_out, est)).date()
+        for pr, b1, b2 in rets:
+            if b1.origin != dest:
+                continue
+            last_ret = b2 or b1
+            if ret_latest and last_ret.date > ret_latest:
+                continue
+            n = (dt.date.fromisoformat(b1.date) - arr_dest).days
+            if not (n0 <= n <= n1):
+                continue
+            tot = round(po + pr)
+            best.setdefault(dest, []).append((tot, n, [x for x in (a1, a2, b1, b2) if x]))
+    lines = [f"VIA: cen {len(fares)} (HTTP: {http.summary()})", "NAJTAŃSZE NA KIERUNEK (z przesiadką lub bez, osobne bilety):"]
+    for dest, lst in sorted(best.items(), key=lambda kv: min(x[0] for x in kv[1])):
+        lst.sort(key=lambda x: x[0])
+        seen = set()
+        k = 0
+        for tot, n, legs in lst:
+            sig = tuple((l.origin, l.dest, l.date) for l in legs)
+            if sig in seen:
+                continue
+            seen.add(sig)
+            lines.append(f"{dest}: {tot} zł | {n} n. | " + " + ".join(fmt(l) for l in legs))
+            k += 1
+            if k >= q.get("per_dest_n", 3):
+                break
+    return lines

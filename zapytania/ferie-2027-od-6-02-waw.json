@@ -1,0 +1,68 @@
+{
+ "_opis": "Ferie od 5/6.02: tylko Warszawa/Modlin bezpośrednio, porównanie",
+ "analysis": "probe",
+ "routes": [
+  [
+   "WAW",
+   "PFO"
+  ],
+  [
+   "WAW",
+   "LCA"
+  ],
+  [
+   "WAW",
+   "CTA"
+  ],
+  [
+   "WAW",
+   "PMO"
+  ],
+  [
+   "WAW",
+   "TFS"
+  ],
+  [
+   "WAW",
+   "FUE"
+  ],
+  [
+   "WMI",
+   "PFO"
+  ],
+  [
+   "WMI",
+   "LCA"
+  ],
+  [
+   "WMI",
+   "CTA"
+  ],
+  [
+   "WMI",
+   "PMO"
+  ],
+  [
+   "WMI",
+   "TFS"
+  ],
+  [
+   "WMI",
+   "FUE"
+  ]
+ ],
+ "from": "2027-02-05",
+ "to": "2027-02-06",
+ "nights": [
+  6,
+  9
+ ],
+ "home": [
+  "WAW",
+  "WMI"
+ ],
+ "any_return_airport": false,
+ "ret_latest": "2027-02-14",
+ "per_dest": true,
+ "limit": 2
+}

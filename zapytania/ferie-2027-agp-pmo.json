@@ -1,0 +1,54 @@
+{
+ "_opis": "Ferie od 5/6.02: Malaga i Palermo z Warszawy/Modlina i Krakowa/Katowic",
+ "analysis": "probe",
+ "routes": [
+  [
+   "WAW",
+   "AGP"
+  ],
+  [
+   "WAW",
+   "PMO"
+  ],
+  [
+   "WMI",
+   "AGP"
+  ],
+  [
+   "WMI",
+   "PMO"
+  ],
+  [
+   "KRK",
+   "AGP"
+  ],
+  [
+   "KRK",
+   "PMO"
+  ],
+  [
+   "KTW",
+   "AGP"
+  ],
+  [
+   "KTW",
+   "PMO"
+  ]
+ ],
+ "from": "2027-02-05",
+ "to": "2027-02-06",
+ "nights": [
+  6,
+  9
+ ],
+ "home": [
+  "WAW",
+  "WMI",
+  "KRK",
+  "KTW"
+ ],
+ "any_return_airport": false,
+ "ret_latest": "2027-02-14",
+ "per_dest": true,
+ "limit": 1
+}

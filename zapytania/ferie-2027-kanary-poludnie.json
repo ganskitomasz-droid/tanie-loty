@@ -1,0 +1,69 @@
+{
+ "_opis": "Ferie 30.01–14.02.2027: Kanary bezpośrednio z Katowic, Krakowa, Łodzi, 1 os.",
+ "analysis": "probe",
+ "routes": [
+  [
+   "KTW",
+   "TFS"
+  ],
+  [
+   "KTW",
+   "LPA"
+  ],
+  [
+   "KTW",
+   "ACE"
+  ],
+  [
+   "KTW",
+   "FUE"
+  ],
+  [
+   "KRK",
+   "TFS"
+  ],
+  [
+   "KRK",
+   "LPA"
+  ],
+  [
+   "KRK",
+   "ACE"
+  ],
+  [
+   "KRK",
+   "FUE"
+  ],
+  [
+   "LCJ",
+   "TFS"
+  ],
+  [
+   "LCJ",
+   "LPA"
+  ],
+  [
+   "LCJ",
+   "ACE"
+  ],
+  [
+   "LCJ",
+   "FUE"
+  ]
+ ],
+ "from": "2027-01-30",
+ "to": "2027-02-14",
+ "nights": [
+  5,
+  9
+ ],
+ "home": [
+  "KTW",
+  "KRK",
+  "LCJ"
+ ],
+ "any_return_airport": false,
+ "ret_latest": "2027-02-14",
+ "per_dest": true,
+ "limit": 3
+}

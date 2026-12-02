@@ -39,6 +39,8 @@ def run(q: dict) -> list[str]:
         for b in rets:
             if b.origin != a.dest and not q.get("any_return_airport"):
                 continue
+            if q.get("ret_latest") and b.date > q["ret_latest"]:
+                continue
             n = (dt.date.fromisoformat(b.date) - dt.date.fromisoformat(a.arr_date or a.date)).days
             if n0 <= n <= n1:
                 combos.append((round(a.price + b.price), n, a, b))
@@ -57,6 +59,14 @@ def run(q: dict) -> list[str]:
     for wk in sorted(best):
         c = best[wk]
         lines.append(f"tydz. {wk}: {c[0]} zł | {c[1]} n. | {fmt(c[2])} | {fmt(c[3])}")
+    if q.get("per_dest"):
+        lines.append("NAJTAŃSZE NA KIERUNEK (top 3):")
+        seen = {}
+        for c in combos:
+            k = c[2].dest
+            if seen.get(k, 0) < 3:
+                seen[k] = seen.get(k, 0) + 1
+                lines.append(f"{k}: {c[0]} zł | {c[1]} n. | {fmt(c[2])} | {fmt(c[3])}")
     if q.get("by_carrier"):
         lines += _by_carrier(fares, home, combos, fmt)
     return lines

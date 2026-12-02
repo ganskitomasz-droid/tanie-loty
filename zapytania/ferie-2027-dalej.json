@@ -1,0 +1,124 @@
+{
+  "_opis": "Ferie mazowieckie 30.01–14.02.2027: dalsze ciepłe kierunki (Kanary, Madera, Maroko, Egipt, Jordania), 5–9 nocy, 1 os., powrót do 14.02",
+  "analysis": "probe",
+  "routes": [
+    [
+      "WAW",
+      "TFS"
+    ],
+    [
+      "WMI",
+      "TFS"
+    ],
+    [
+      "WAW",
+      "LPA"
+    ],
+    [
+      "WMI",
+      "LPA"
+    ],
+    [
+      "WAW",
+      "ACE"
+    ],
+    [
+      "WMI",
+      "ACE"
+    ],
+    [
+      "WAW",
+      "FUE"
+    ],
+    [
+      "WMI",
+      "FUE"
+    ],
+    [
+      "WAW",
+      "FNC"
+    ],
+    [
+      "WMI",
+      "FNC"
+    ],
+    [
+      "WAW",
+      "AGA"
+    ],
+    [
+      "WMI",
+      "AGA"
+    ],
+    [
+      "WAW",
+      "RAK"
+    ],
+    [
+      "WMI",
+      "RAK"
+    ],
+    [
+      "WAW",
+      "HRG"
+    ],
+    [
+      "WMI",
+      "HRG"
+    ],
+    [
+      "WAW",
+      "SSH"
+    ],
+    [
+      "WMI",
+      "SSH"
+    ],
+    [
+      "WAW",
+      "AMM"
+    ],
+    [
+      "WMI",
+      "AMM"
+    ],
+    [
+      "WAW",
+      "AQJ"
+    ],
+    [
+      "WMI",
+      "AQJ"
+    ],
+    [
+      "WAW",
+      "TLV"
+    ],
+    [
+      "WMI",
+      "TLV"
+    ],
+    [
+      "WAW",
+      "PFO"
+    ],
+    [
+      "WMI",
+      "PFO"
+    ]
+  ],
+  "from": "2027-01-30",
+  "to": "2027-02-14",
+  "nights": [
+    5,
+    9
+  ],
+  "home": [
+    "WAW",
+    "WMI"
+  ],
+  "any_return_airport": false,
+  "ret_latest": "2027-02-14",
+  "per_dest": true,
+  "limit": 3
+}

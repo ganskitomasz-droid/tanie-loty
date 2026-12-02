@@ -1,0 +1,12 @@
+{
+  "_opis": "Ferie mazowieckie 30.01–14.02.2027: Cypr vs Malaga vs Sycylia, 5–9 nocy, ceny za 1 os.",
+  "analysis": "probe",
+  "routes": [["WAW","PFO"],["WMI","PFO"],["WAW","LCA"],["WMI","LCA"],["WAW","AGP"],["WMI","AGP"],["WAW","CTA"],["WMI","CTA"],["WAW","PMO"],["WMI","PMO"]],
+  "from": "2027-01-30",
+  "to": "2027-02-14",
+  "nights": [5, 9],
+  "home": ["WAW","WMI"],
+  "any_return_airport": true,
+  "by_carrier": false,
+  "limit": 25
+}

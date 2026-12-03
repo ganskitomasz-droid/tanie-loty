@@ -1,0 +1,71 @@
+{
+ "_opis": "Malaga/Sewilla tam i z powrotem: wylot pt 5.02 wieczór lub sb 6.02, powrót do 14.02, dowolne lotnisko z listy, open-jaw AGP/SVQ dozwolony",
+ "analysis": "probe",
+ "routes": [
+  [
+   "WAW",
+   "AGP"
+  ],
+  [
+   "WAW",
+   "SVQ"
+  ],
+  [
+   "WMI",
+   "AGP"
+  ],
+  [
+   "WMI",
+   "SVQ"
+  ],
+  [
+   "LCJ",
+   "AGP"
+  ],
+  [
+   "LCJ",
+   "SVQ"
+  ],
+  [
+   "WRO",
+   "AGP"
+  ],
+  [
+   "WRO",
+   "SVQ"
+  ],
+  [
+   "KTW",
+   "AGP"
+  ],
+  [
+   "KTW",
+   "SVQ"
+  ],
+  [
+   "KRK",
+   "AGP"
+  ],
+  [
+   "KRK",
+   "SVQ"
+  ]
+ ],
+ "from": "2027-02-05",
+ "to": "2027-02-06",
+ "nights": [
+  5,
+  9
+ ],
+ "home": [
+  "WAW",
+  "WMI",
+  "LCJ",
+  "WRO",
+  "KTW",
+  "KRK"
+ ],
+ "any_return_airport": true,
+ "ret_latest": "2027-02-14",
+ "limit": 40
+}

@@ -1,0 +1,65 @@
+{
+ "_opis": "Powroty z Malagi/Sewilli 10–14.02.2027 (w jedną stronę)",
+ "analysis": "probe",
+ "one_way": true,
+ "routes": [
+  [
+   "WAW",
+   "AGP"
+  ],
+  [
+   "WAW",
+   "SVQ"
+  ],
+  [
+   "WMI",
+   "AGP"
+  ],
+  [
+   "WMI",
+   "SVQ"
+  ],
+  [
+   "LCJ",
+   "AGP"
+  ],
+  [
+   "LCJ",
+   "SVQ"
+  ],
+  [
+   "WRO",
+   "AGP"
+  ],
+  [
+   "WRO",
+   "SVQ"
+  ],
+  [
+   "KTW",
+   "AGP"
+  ],
+  [
+   "KTW",
+   "SVQ"
+  ],
+  [
+   "KRK",
+   "AGP"
+  ],
+  [
+   "KRK",
+   "SVQ"
+  ]
+ ],
+ "from": "2027-02-10",
+ "to": "2027-02-14",
+ "nights": [
+  0,
+  1
+ ],
+ "home": [
+  "AGP",
+  "SVQ"
+ ]
+}

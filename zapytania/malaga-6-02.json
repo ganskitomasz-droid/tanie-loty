@@ -1,0 +1,42 @@
+{
+ "_opis": "Malaga: wylot sb 6.02.2027 z WAW/WMI/LCJ/WRO/KTW, powrót 12–14.02 na dowolne z tych lotnisk, 1 os.",
+ "analysis": "probe",
+ "routes": [
+  [
+   "WAW",
+   "AGP"
+  ],
+  [
+   "WMI",
+   "AGP"
+  ],
+  [
+   "LCJ",
+   "AGP"
+  ],
+  [
+   "WRO",
+   "AGP"
+  ],
+  [
+   "KTW",
+   "AGP"
+  ]
+ ],
+ "from": "2027-02-06",
+ "to": "2027-02-06",
+ "nights": [
+  6,
+  8
+ ],
+ "home": [
+  "WAW",
+  "WMI",
+  "LCJ",
+  "WRO",
+  "KTW"
+ ],
+ "any_return_airport": false,
+ "ret_latest": "2027-02-14",
+ "limit": 15
+}

@@ -1,0 +1,47 @@
+{
+ "_opis": "Sewilla: wylot sb 6.02.2027 (ew. pt 5.02) z WAW/WMI/LCJ/WRO/KTW/KRK, powrót 12–14.02, 1 os.",
+ "analysis": "probe",
+ "routes": [
+  [
+   "WAW",
+   "SVQ"
+  ],
+  [
+   "WMI",
+   "SVQ"
+  ],
+  [
+   "LCJ",
+   "SVQ"
+  ],
+  [
+   "WRO",
+   "SVQ"
+  ],
+  [
+   "KTW",
+   "SVQ"
+  ],
+  [
+   "KRK",
+   "SVQ"
+  ]
+ ],
+ "from": "2027-02-05",
+ "to": "2027-02-06",
+ "nights": [
+  6,
+  9
+ ],
+ "home": [
+  "WAW",
+  "WMI",
+  "LCJ",
+  "WRO",
+  "KTW",
+  "KRK"
+ ],
+ "any_return_airport": false,
+ "ret_latest": "2027-02-14",
+ "limit": 15
+}

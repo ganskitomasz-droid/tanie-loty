@@ -1,0 +1,69 @@
+{
+ "_opis": "Tylko wyloty: Malaga i Sewilla, pt 5.02 i sb 6.02.2027, z WAW/WMI/LCJ/WRO/KTW/KRK",
+ "analysis": "probe",
+ "one_way": true,
+ "routes": [
+  [
+   "WAW",
+   "AGP"
+  ],
+  [
+   "WAW",
+   "SVQ"
+  ],
+  [
+   "WMI",
+   "AGP"
+  ],
+  [
+   "WMI",
+   "SVQ"
+  ],
+  [
+   "LCJ",
+   "AGP"
+  ],
+  [
+   "LCJ",
+   "SVQ"
+  ],
+  [
+   "WRO",
+   "AGP"
+  ],
+  [
+   "WRO",
+   "SVQ"
+  ],
+  [
+   "KTW",
+   "AGP"
+  ],
+  [
+   "KTW",
+   "SVQ"
+  ],
+  [
+   "KRK",
+   "AGP"
+  ],
+  [
+   "KRK",
+   "SVQ"
+  ]
+ ],
+ "from": "2027-02-05",
+ "to": "2027-02-06",
+ "nights": [
+  0,
+  1
+ ],
+ "home": [
+  "WAW",
+  "WMI",
+  "LCJ",
+  "WRO",
+  "KTW",
+  "KRK"
+ ]
+}

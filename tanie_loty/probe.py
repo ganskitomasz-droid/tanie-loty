@@ -33,6 +33,20 @@ def run(q: dict) -> list[str]:
     home = set(q.get("home", ["WAW", "WMI"]))
     if q.get("via"):
         return _via(fares, q, home, end, http)
+    if q.get("one_way"):
+        days = ["pn", "wt", "śr", "cz", "pt", "sb", "nd"]
+        ow = sorted([f for f in fares if f.origin in home and start.isoformat() <= f.date <= end.isoformat()],
+                    key=lambda f: (f.dest, f.date, f.price))
+        lines = [f"W JEDNĄ STRONĘ (cen {len(ow)}):"]
+        seen = set()
+        for f in ow:
+            k = (f.carrier, f.origin, f.dest, f.date, f.time)
+            if k in seen:
+                continue
+            seen.add(k)
+            lines.append(f"{f.dest}: {days[dt.date.fromisoformat(f.date).weekday()]} {f.date} {f.carrier} {f.origin}→{f.dest} "
+                         f"{f.time or '?'}→{f.arr_time or '?'} {round(f.price)} zł")
+        return lines
     outs = [f for f in fares if f.origin in home and f.date <= end.isoformat()]
     rets = [f for f in fares if f.dest in home]
     n0, n1 = q.get("nights", [2, 4])

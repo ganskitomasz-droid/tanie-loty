@@ -1,0 +1,33 @@
+{
+ "_opis": "Powroty z Cypru do Warszawy/Modlina 10–14.02",
+ "analysis": "probe",
+ "one_way": true,
+ "routes": [
+  [
+   "WAW",
+   "PFO"
+  ],
+  [
+   "WAW",
+   "LCA"
+  ],
+  [
+   "WMI",
+   "PFO"
+  ],
+  [
+   "WMI",
+   "LCA"
+  ]
+ ],
+ "from": "2027-02-10",
+ "to": "2027-02-14",
+ "nights": [
+  0,
+  1
+ ],
+ "home": [
+  "PFO",
+  "LCA"
+ ]
+}

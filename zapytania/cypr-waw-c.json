@@ -1,0 +1,33 @@
+{
+ "_opis": "Wyloty na Cypr z Warszawy/Modlina 5–6.02",
+ "analysis": "probe",
+ "one_way": true,
+ "routes": [
+  [
+   "WAW",
+   "PFO"
+  ],
+  [
+   "WAW",
+   "LCA"
+  ],
+  [
+   "WMI",
+   "PFO"
+  ],
+  [
+   "WMI",
+   "LCA"
+  ]
+ ],
+ "from": "2027-02-05",
+ "to": "2027-02-06",
+ "nights": [
+  0,
+  1
+ ],
+ "home": [
+  "WAW",
+  "WMI"
+ ]
+}

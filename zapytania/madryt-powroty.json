@@ -1,0 +1,28 @@
+{
+ "_opis": "Powroty z Madrytu do WAW/WMI/LCJ 11–14.02.2027",
+ "analysis": "probe",
+ "one_way": true,
+ "routes": [
+  [
+   "WAW",
+   "MAD"
+  ],
+  [
+   "WMI",
+   "MAD"
+  ],
+  [
+   "LCJ",
+   "MAD"
+  ]
+ ],
+ "from": "2027-02-11",
+ "to": "2027-02-14",
+ "nights": [
+  0,
+  1
+ ],
+ "home": [
+  "MAD"
+ ]
+}

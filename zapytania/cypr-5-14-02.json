@@ -1,0 +1,71 @@
+{
+ "_opis": "Cypr (PFO/LCA): wylot pt 5.02 wieczór lub sb 6.02, powrót do 14.02, WAW/WMI/LCJ/WRO/KTW/KRK, 1 os.",
+ "analysis": "probe",
+ "routes": [
+  [
+   "WAW",
+   "PFO"
+  ],
+  [
+   "WAW",
+   "LCA"
+  ],
+  [
+   "WMI",
+   "PFO"
+  ],
+  [
+   "WMI",
+   "LCA"
+  ],
+  [
+   "LCJ",
+   "PFO"
+  ],
+  [
+   "LCJ",
+   "LCA"
+  ],
+  [
+   "WRO",
+   "PFO"
+  ],
+  [
+   "WRO",
+   "LCA"
+  ],
+  [
+   "KTW",
+   "PFO"
+  ],
+  [
+   "KTW",
+   "LCA"
+  ],
+  [
+   "KRK",
+   "PFO"
+  ],
+  [
+   "KRK",
+   "LCA"
+  ]
+ ],
+ "from": "2027-02-05",
+ "to": "2027-02-06",
+ "nights": [
+  5,
+  9
+ ],
+ "home": [
+  "WAW",
+  "WMI",
+  "LCJ",
+  "WRO",
+  "KTW",
+  "KRK"
+ ],
+ "any_return_airport": true,
+ "ret_latest": "2027-02-14",
+ "limit": 40
+}

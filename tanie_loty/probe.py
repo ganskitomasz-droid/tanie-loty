@@ -27,6 +27,8 @@ def run(q: dict) -> list[str]:
     fares = []
     if q.get("from_any"):
         return _from_any(q, fr, wz, start, end, http)
+    if q.get("base"):
+        return _base(q, fr, wz, http)
     for o, d in q["routes"]:
         for m in month_starts(start, end_ret):
             fares += fr.month_fares(o, d, m, start, end_ret)
@@ -217,3 +219,85 @@ def _from_any(q, fr, wz, start, end, http) -> list[str]:
         lines.append(f"{round(f.price)} zł | {f.dest} {place} | {days[dt.date.fromisoformat(f.date).weekday()]} {f.date} "
                      f"{f.time or '?'}→{f.arr_time or '?'} {f.carrier}")
     return lines
+
+
+def _base(q, fr, wz, http) -> list[str]:
+    """Z bazy (np. AGP): (1) mini-wypady tam i z powrotem, (2) przelot do miasta X i dalej do Polski po 1–2 nocach."""
+    b = q["base"]
+    days = ["pn", "wt", "śr", "cz", "pt", "sb", "nd"]
+    D = dt.date.fromisoformat
+    ap = {}
+    try:
+        ap = fr.airports()
+    except Exception:
+        pass
+    name = lambda c: (f"{ap[c].city or ap[c].name}" if c in ap else c)
+    fmt = lambda f: (f"{f.carrier} {f.origin}→{f.dest} {days[D(f.date).weekday()]} {f.date} "
+                     f"{f.time or '?'}→{f.arr_time or '?'} {round(f.price)} zł")
+    m0, m1 = D(q["mini_from"]), D(q["mini_to"])
+    s0, s1 = D(q["stop_out"]), D(q["home_by"])
+    home = set(q["home"])
+    lo, hi = min(m0, s0), max(m1, s1)
+    bd = set(fr.destinations(b, lo, hi).keys())
+    try:
+        _, net = wz.network()
+    except Exception:
+        net = {}
+    wb = set(net.get(b, set()))
+    hd = set()
+    for h in home:
+        hd |= set(fr.destinations(h, lo, hi).keys()) | set(net.get(h, set()))
+    fares = []
+    for d in sorted(bd):
+        for m in month_starts(lo, hi):
+            fares += fr.month_fares(b, d, m, lo, hi)
+            fares += fr.month_fares(d, b, m, lo, hi)
+    for d in sorted(wb):
+        fares += wz.timetable(b, d, lo, hi)
+    hubs = (bd | wb) & hd
+    for x in sorted(hubs):
+        for h in home:
+            for m in month_starts(s0, s1):
+                fares += fr.month_fares(x, h, m, s0, s1)
+            if h in net and x in net.get(h, set()):
+                fares += [f for f in wz.timetable(x, h, s0, s1) if f.dest == h]
+    out = [f"BAZA {b}: kierunków {len(bd | wb)}, z przesiadką do domu możliwych {len(hubs)}, cen {len(fares)} (HTTP: {http.summary()})"]
+    # (1) mini-wypady
+    n0, n1 = q.get("mini_nights", [1, 3])
+    go = [f for f in fares if f.origin == b and m0.isoformat() <= f.date <= m1.isoformat()]
+    back = [f for f in fares if f.dest == b and m0.isoformat() <= f.date <= m1.isoformat()]
+    best = {}
+    for a in go:
+        for r in back:
+            if r.origin != a.dest:
+                continue
+            n = (D(r.date) - D(a.arr_date or a.date)).days
+            if n0 <= n <= n1:
+                t = round(a.price + r.price)
+                if a.dest not in best or t < best[a.dest][0]:
+                    best[a.dest] = (t, n, a, r)
+    out.append(f"MINI-WYPADY z {b} ({m0}–{m1}, {n0}–{n1} nocy), tam i z powrotem / os.:")
+    for t, n, a, r in sorted(best.values(), key=lambda x: x[0])[: q.get("limit", 25)]:
+        out.append(f"{t} zł | {a.dest} {name(a.dest)} | {n} n. | {fmt(a)} | {fmt(r)}")
+    # (2) przystanek po drodze do domu
+    legs1 = [f for f in fares if f.origin == b and f.date == s0.isoformat()]
+    legs2 = [f for f in fares if f.dest in home and s0.isoformat() < f.date <= s1.isoformat()]
+    sb = {}
+    for a in legs1:
+        for c in legs2:
+            if c.origin != a.dest:
+                continue
+            gap = (_dtm(c.date, c.time) - _arr(a, 3)).total_seconds() / 3600
+            if gap < q.get("min_stop_h", 16):
+                continue
+            t = round(a.price + c.price)
+            k = a.dest
+            sb.setdefault(k, []).append((t, a, c))
+    out.append(f"PRZYSTANEK: {b} {s0} → miasto X → dom ({', '.join(sorted(home))}) do {s1}, / os.:")
+    rows = []
+    for k, lst in sb.items():
+        lst.sort(key=lambda x: x[0])
+        rows += lst[:2]
+    for t, a, c in sorted(rows, key=lambda x: x[0])[: q.get("limit", 25)]:
+        out.append(f"{t} zł | przez {a.dest} {name(a.dest)} | {fmt(a)} | {fmt(c)}")
+    return out

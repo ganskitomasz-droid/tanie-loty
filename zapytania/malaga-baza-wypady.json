@@ -1,0 +1,27 @@
+{
+ "_opis": "Malaga jako baza: mini-wypady 7–12.02 oraz pt 12.02 przelot do miasta X i powrót do Polski 13–14.02",
+ "analysis": "probe",
+ "base": "AGP",
+ "routes": [],
+ "from": "2027-02-07",
+ "to": "2027-02-14",
+ "nights": [
+  0,
+  0
+ ],
+ "mini_from": "2027-02-07",
+ "mini_to": "2027-02-12",
+ "mini_nights": [
+  1,
+  3
+ ],
+ "stop_out": "2027-02-12",
+ "home_by": "2027-02-14",
+ "home": [
+  "WAW",
+  "WMI",
+  "LCJ"
+ ],
+ "min_stop_h": 16,
+ "limit": 30
+}

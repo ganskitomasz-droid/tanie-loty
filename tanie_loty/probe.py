@@ -25,6 +25,8 @@ def run(q: dict) -> list[str]:
     fr, wz = Ryanair(http, fx), WizzAir(http, fx)
     wz._init_api()
     fares = []
+    if q.get("from_any"):
+        return _from_any(q, fr, wz, start, end, http)
     for o, d in q["routes"]:
         for m in month_starts(start, end_ret):
             fares += fr.month_fares(o, d, m, start, end_ret)
@@ -179,4 +181,39 @@ def _via(fares, q, home, end, http) -> list[str]:
             k += 1
             if k >= q.get("per_dest_n", 3):
                 break
+    return lines
+
+
+def _from_any(q, fr, wz, start, end, http) -> list[str]:
+    """Najtańsze loty w jedną stronę z jednego lotniska do wszystkich kierunków (Ryanair + Wizz Air)."""
+    o = q["from_any"]
+    days = ["pn", "wt", "śr", "cz", "pt", "sb", "nd"]
+    try:
+        ap = fr.airports()
+    except Exception:
+        ap = {}
+    dests = set(fr.destinations(o, start, end).keys())
+    try:
+        _, net = wz.network()
+        wz_dests = set(net.get(o, set()))
+    except Exception:
+        wz_dests = set()
+    fares = []
+    for d in sorted(dests):
+        for m in month_starts(start, end):
+            fares += fr.month_fares(o, d, m, start, end)
+    for d in sorted(wz_dests):
+        fares += [f for f in wz.timetable(o, d, start, end) if f.origin == o]
+    best = {}
+    for f in fares:
+        if f.origin != o or not (start.isoformat() <= f.date <= end.isoformat()):
+            continue
+        if f.dest not in best or f.price < best[f.dest].price:
+            best[f.dest] = f
+    lines = [f"Z {o}: kierunków Ryanair {len(dests)}, Wizz {len(wz_dests)}, cen {len(fares)} (HTTP: {http.summary()})"]
+    for f in sorted(best.values(), key=lambda f: f.price)[: q.get("limit", 60)]:
+        a = ap.get(f.dest)
+        place = f"{a.city or a.name}, {a.country}" if a else f.dest
+        lines.append(f"{round(f.price)} zł | {f.dest} {place} | {days[dt.date.fromisoformat(f.date).weekday()]} {f.date} "
+                     f"{f.time or '?'}→{f.arr_time or '?'} {f.carrier}")
     return lines

@@ -1,0 +1,13 @@
+{
+ "_opis": "Najtańsze loty z Malagi do całej Europy, 6–15.02.2027 (w jedną stronę)",
+ "analysis": "probe",
+ "from_any": "AGP",
+ "routes": [],
+ "from": "2027-02-06",
+ "to": "2027-02-15",
+ "nights": [
+  0,
+  0
+ ],
+ "limit": 70
+}

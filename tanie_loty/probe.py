@@ -84,7 +84,7 @@ def run(q: dict) -> list[str]:
         seen = {}
         for c in combos:
             k = c[2].dest
-            if seen.get(k, 0) < 3:
+            if seen.get(k, 0) < q.get("per_dest_n", 3):
                 seen[k] = seen.get(k, 0) + 1
                 lines.append(f"{k}: {c[0]} zł | {c[1]} n. | {fmt(c[2])} | {fmt(c[3])}")
     if q.get("by_carrier"):

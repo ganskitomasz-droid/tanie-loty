@@ -1,0 +1,97 @@
+{
+ "_opis": "Loty do Maroka z Krakowa i Katowic (Ryanair, Wizz Air), 1.02–10.03.2027",
+ "analysis": "probe",
+ "one_way": true,
+ "routes": [
+  [
+   "KRK",
+   "RAK"
+  ],
+  [
+   "KRK",
+   "AGA"
+  ],
+  [
+   "KRK",
+   "FEZ"
+  ],
+  [
+   "KRK",
+   "TNG"
+  ],
+  [
+   "KRK",
+   "RBA"
+  ],
+  [
+   "KRK",
+   "NDR"
+  ],
+  [
+   "KRK",
+   "OUD"
+  ],
+  [
+   "KRK",
+   "CMN"
+  ],
+  [
+   "KRK",
+   "ESU"
+  ],
+  [
+   "KRK",
+   "TTU"
+  ],
+  [
+   "KTW",
+   "RAK"
+  ],
+  [
+   "KTW",
+   "AGA"
+  ],
+  [
+   "KTW",
+   "FEZ"
+  ],
+  [
+   "KTW",
+   "TNG"
+  ],
+  [
+   "KTW",
+   "RBA"
+  ],
+  [
+   "KTW",
+   "NDR"
+  ],
+  [
+   "KTW",
+   "OUD"
+  ],
+  [
+   "KTW",
+   "CMN"
+  ],
+  [
+   "KTW",
+   "ESU"
+  ],
+  [
+   "KTW",
+   "TTU"
+  ]
+ ],
+ "from": "2027-02-01",
+ "to": "2027-03-10",
+ "nights": [
+  0,
+  1
+ ],
+ "home": [
+  "KRK",
+  "KTW"
+ ]
+}

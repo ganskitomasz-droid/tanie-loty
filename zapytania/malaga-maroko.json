@@ -1,0 +1,48 @@
+{
+ "_opis": "Malaga → Maroko 8–12.02.2027",
+ "analysis": "probe",
+ "one_way": true,
+ "routes": [
+  [
+   "AGP",
+   "RAK"
+  ],
+  [
+   "AGP",
+   "AGA"
+  ],
+  [
+   "AGP",
+   "FEZ"
+  ],
+  [
+   "AGP",
+   "TNG"
+  ],
+  [
+   "AGP",
+   "RBA"
+  ],
+  [
+   "AGP",
+   "NDR"
+  ],
+  [
+   "AGP",
+   "TTU"
+  ],
+  [
+   "AGP",
+   "OUD"
+  ]
+ ],
+ "from": "2027-02-08",
+ "to": "2027-02-12",
+ "nights": [
+  0,
+  1
+ ],
+ "home": [
+  "AGP"
+ ]
+}

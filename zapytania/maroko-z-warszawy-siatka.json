@@ -1,0 +1,97 @@
+{
+ "_opis": "Jakie loty do Maroka z Warszawy/Modlina (Ryanair, Wizz Air), styczeń–marzec 2027",
+ "analysis": "probe",
+ "one_way": true,
+ "routes": [
+  [
+   "WAW",
+   "RAK"
+  ],
+  [
+   "WAW",
+   "AGA"
+  ],
+  [
+   "WAW",
+   "FEZ"
+  ],
+  [
+   "WAW",
+   "TNG"
+  ],
+  [
+   "WAW",
+   "RBA"
+  ],
+  [
+   "WAW",
+   "NDR"
+  ],
+  [
+   "WAW",
+   "OUD"
+  ],
+  [
+   "WAW",
+   "CMN"
+  ],
+  [
+   "WAW",
+   "ESU"
+  ],
+  [
+   "WAW",
+   "TTU"
+  ],
+  [
+   "WMI",
+   "RAK"
+  ],
+  [
+   "WMI",
+   "AGA"
+  ],
+  [
+   "WMI",
+   "FEZ"
+  ],
+  [
+   "WMI",
+   "TNG"
+  ],
+  [
+   "WMI",
+   "RBA"
+  ],
+  [
+   "WMI",
+   "NDR"
+  ],
+  [
+   "WMI",
+   "OUD"
+  ],
+  [
+   "WMI",
+   "CMN"
+  ],
+  [
+   "WMI",
+   "ESU"
+  ],
+  [
+   "WMI",
+   "TTU"
+  ]
+ ],
+ "from": "2027-01-20",
+ "to": "2027-03-10",
+ "nights": [
+  0,
+  1
+ ],
+ "home": [
+  "WAW",
+  "WMI"
+ ]
+}

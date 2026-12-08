@@ -1,0 +1,12 @@
+{
+ "_opis": "Powrót do Katowic z południa Europy w sb 13.02 i nd 14.02.2027",
+ "analysis": "probe",
+ "to_home": ["KTW"],
+ "countries": ["es","pt","it","gr","mt","cy","hr","me","al","bg","mk","ba","rs","si","tr","ma","gi"],
+ "routes": [],
+ "from": "2027-02-13",
+ "to": "2027-02-14",
+ "nights": [0, 0],
+ "per_origin": 3,
+ "limit": 60
+}

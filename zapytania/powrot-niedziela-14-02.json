@@ -1,0 +1,12 @@
+{
+ "_opis": "Powrót do Polski z południa Europy w niedzielę 14.02.2027 (cały dzień)",
+ "analysis": "probe",
+ "to_home": ["WAW", "WMI", "LCJ", "KRK"],
+ "countries": ["es","pt","it","gr","mt","cy","hr","me","al","bg","mk","ba","rs","si","tr","ma","gi"],
+ "routes": [],
+ "from": "2027-02-14",
+ "to": "2027-02-14",
+ "nights": [0, 0],
+ "per_origin": 2,
+ "limit": 50
+}

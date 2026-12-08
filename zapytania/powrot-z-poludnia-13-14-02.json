@@ -1,0 +1,37 @@
+{
+ "_opis": "Powrót do Warszawy/Modlina z południa Europy w sb 13.02 lub nd 14.02.2027",
+ "analysis": "probe",
+ "to_home": [
+  "WAW",
+  "WMI"
+ ],
+ "countries": [
+  "es",
+  "pt",
+  "it",
+  "gr",
+  "mt",
+  "cy",
+  "hr",
+  "me",
+  "al",
+  "bg",
+  "mk",
+  "ba",
+  "rs",
+  "si",
+  "tr",
+  "ma",
+  "fr",
+  "gi"
+ ],
+ "routes": [],
+ "from": "2027-02-13",
+ "to": "2027-02-14",
+ "nights": [
+  0,
+  0
+ ],
+ "per_origin": 2,
+ "limit": 45
+}

@@ -29,6 +29,8 @@ def run(q: dict) -> list[str]:
         return _from_any(q, fr, wz, start, end, http)
     if q.get("base"):
         return _base(q, fr, wz, http)
+    if q.get("to_home"):
+        return _to_home(q, fr, wz, start, end, http)
     for o, d in q["routes"]:
         for m in month_starts(start, end_ret):
             fares += fr.month_fares(o, d, m, start, end_ret)
@@ -301,3 +303,44 @@ def _base(q, fr, wz, http) -> list[str]:
     for t, a, c in sorted(rows, key=lambda x: x[0])[: q.get("limit", 25)]:
         out.append(f"{t} zł | przez {a.dest} {name(a.dest)} | {fmt(a)} | {fmt(c)}")
     return out
+
+
+def _to_home(q, fr, wz, start, end, http) -> list[str]:
+    """Najtańsze loty do domu (np. WAW/WMI) ze wszystkich lotnisk w wybranych krajach w podanych dniach."""
+    home = q["to_home"]
+    countries = set(c.lower() for c in q.get("countries", []))
+    days = ["pn", "wt", "śr", "cz", "pt", "sb", "nd"]
+    ap = {}
+    try:
+        ap = fr.airports()
+    except Exception:
+        pass
+    ok = lambda c: (not countries) or (c in ap and (ap[c].country or "").lower() in countries)
+    try:
+        _, net = wz.network()
+    except Exception:
+        net = {}
+    fares = []
+    for h in home:
+        rd = [d for d in fr.destinations(h, start, end).keys() if ok(d)]
+        for o in rd:
+            for m in month_starts(start, end):
+                fares += [f for f in fr.month_fares(o, h, m, start, end) if f.dest == h]
+        for o in sorted(x for x in net.get(h, set()) if ok(x)):
+            fares += [f for f in wz.timetable(o, h, start, end) if f.dest == h]
+    fares = [f for f in fares if start.isoformat() <= f.date <= end.isoformat()]
+    fares.sort(key=lambda f: f.price)
+    lines = [f"DO DOMU {','.join(home)} {start}–{end}: cen {len(fares)} (HTTP: {http.summary()})"]
+    seen = {}
+    for f in fares:
+        k = f.origin
+        if seen.get(k, 0) >= q.get("per_origin", 2):
+            continue
+        seen[k] = seen.get(k, 0) + 1
+        a = ap.get(f.origin)
+        place = f"{a.city or a.name}, {a.country}" if a else f.origin
+        lines.append(f"{round(f.price)} zł | {f.origin} {place} | {days[dt.date.fromisoformat(f.date).weekday()]} {f.date} "
+                     f"{f.time or '?'}→{f.arr_time or '?'} {f.carrier} →{f.dest}")
+        if len(lines) > q.get("limit", 50):
+            break
+    return lines

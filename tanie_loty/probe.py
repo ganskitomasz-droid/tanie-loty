@@ -315,7 +315,7 @@ def _to_home(q, fr, wz, start, end, http) -> list[str]:
         ap = fr.airports()
     except Exception:
         pass
-    ok = lambda c: (not countries) or (c in ap and (ap[c].country or "").lower() in countries)
+    ok = lambda c: (not countries) or (c in ap and (getattr(ap[c], "cc", "") or "").lower() in countries)
     try:
         _, net = wz.network()
     except Exception:

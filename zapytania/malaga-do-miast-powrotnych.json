@@ -1,0 +1,72 @@
+{
+ "_opis": "Malaga → miasta z tanim powrotem do Warszawy, 11–13.02.2027",
+ "analysis": "probe",
+ "one_way": true,
+ "routes": [
+  [
+   "AGP",
+   "BGY"
+  ],
+  [
+   "AGP",
+   "MXP"
+  ],
+  [
+   "AGP",
+   "TRN"
+  ],
+  [
+   "AGP",
+   "BLQ"
+  ],
+  [
+   "AGP",
+   "PMI"
+  ],
+  [
+   "AGP",
+   "NAP"
+  ],
+  [
+   "AGP",
+   "VCE"
+  ],
+  [
+   "AGP",
+   "TSF"
+  ],
+  [
+   "AGP",
+   "BVA"
+  ],
+  [
+   "AGP",
+   "BCN"
+  ],
+  [
+   "AGP",
+   "CIA"
+  ],
+  [
+   "AGP",
+   "FCO"
+  ],
+  [
+   "AGP",
+   "PSA"
+  ],
+  [
+   "AGP",
+   "BRI"
+  ]
+ ],
+ "from": "2027-02-11",
+ "to": "2027-02-13",
+ "nights": [
+  0,
+  1
+ ],
+ "home": [
+  "AGP"
+ ]
+}

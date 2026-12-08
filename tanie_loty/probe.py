@@ -329,6 +329,8 @@ def _to_home(q, fr, wz, start, end, http) -> list[str]:
         for o in sorted(x for x in net.get(h, set()) if ok(x)):
             fares += [f for f in wz.timetable(o, h, start, end) if f.dest == h]
     fares = [f for f in fares if start.isoformat() <= f.date <= end.isoformat()]
+    if q.get("dep_after"):
+        fares = [f for f in fares if (f.time or "99:99") >= q["dep_after"]]
     fares.sort(key=lambda f: f.price)
     lines = [f"DO DOMU {','.join(home)} {start}–{end}: cen {len(fares)} (HTTP: {http.summary()})"]
     seen = {}

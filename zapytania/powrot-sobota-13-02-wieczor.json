@@ -1,0 +1,13 @@
+{
+ "_opis": "Powrót do Polski z południa Europy w sobotę 13.02.2027 po południu/wieczorem (wylot od 14:00)",
+ "analysis": "probe",
+ "to_home": ["WAW", "WMI", "LCJ", "KRK"],
+ "countries": ["es","pt","it","gr","mt","cy","hr","me","al","bg","mk","ba","rs","si","tr","ma","gi"],
+ "routes": [],
+ "from": "2027-02-13",
+ "to": "2027-02-13",
+ "nights": [0, 0],
+ "dep_after": "14:00",
+ "per_origin": 2,
+ "limit": 45
+}
